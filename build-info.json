@@ -1,14 +1,20 @@
 {
-  "gameRepository": "zackzheng1121/Miyoria-Academy",
-  "gameBranch": "feat/swart-full-production",
-  "gameCommit": "22ee9502e0f9641b2a1d2371e1fa9753f5a17201",
+  "project": "Miyoria Academy：全員集合",
   "engine": "PrismatiXEngine",
   "engineVersion": "0.1.0-rc.7",
-  "renderer": "webgl2",
-  "packageFingerprint": "8332b014890dd193492358ba6af82241ae4a2cf8ed1eb60e6d064e661944171b",
-  "exportId": "bea115bfc3a74237b3ab42dd6a02c9429adb27e95f87e0f0edee6fcc69c1b03e",
-  "locale": "zh-TW",
-  "deployedAtUtc": "2026-12-28T16:45:02.602Z",
-  "fileCount": 206,
-  "totalSizeBytes": 146777434
+  "webPlayerVersion": "0.1.0-rc.7",
+  "gameRepository": "zackzheng1121/Miyoria-Academy",
+  "gameBranch": "feat/swart-full-production",
+  "gameCommit": "d898f4d03a77c6c1058c5be831cbe9a1cb33a992",
+  "builtAtUtc": "2026-12-28T23:00:26Z",
+  "contentSummary": {
+    "chapters": 5,
+    "endings": 3,
+    "storyRefactored": "誰按下了那顆送出鍵？（v2 全面重構）",
+    "charactersTotal": 12,
+    "charactersWithSprites": 12,
+    "originalBgmTracks": 11,
+    "originalSfxTracks": 11,
+    "illustratedUi": ["title_key_art.png", "game_logo.png", "dialogue_box.png", "nameplate.png"]
+  }
 }
