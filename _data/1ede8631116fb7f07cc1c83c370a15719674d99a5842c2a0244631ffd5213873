@@ -1,0 +1,13 @@
+LGPL library in this game: FriBidi 1.0.16
+=========================================
+
+The Web runtime links FriBidi into prismatix-player.wasm. Its licence is FriBidi/COPYING
+among these notices. Its complete source is FriBidiSource.tar.gz at the root of this Web
+export (next to index.html; upstream: https://github.com/fribidi/fribidi/releases/tag/v1.0.16).
+RuntimeSource.tar.gz, next to it, holds the engine source and the build script
+(scripts/build-wasm-player.mjs) that link it: build FriBidi from your changed source,
+run the script against it and replace prismatix-player.mjs and prismatix-player.wasm.
+
+Written offer: for at least three years after this engine version was released, Owen Liu
+(the PrismatiX project, https://github.com/PrisX/PrismatiXEngine/issues) gives anyone who asks
+a copy of the complete corresponding source, for no more than the cost of making the copy.

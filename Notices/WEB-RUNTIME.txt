@@ -1,0 +1,9 @@
+This Web runtime uses the source-built browser dependencies recorded in CMakeCache.txt.
+Build and relink from the accompanying PrismatiXEngine source and scripts/build-wasm-player.mjs.
+The WebGL2 renderer uses SDL 3.4.10 (https://github.com/libsdl-org/SDL).
+The experimental WebGPU renderer uses SDL's WebGPU backend from SDL main at commit
+e6c2806289a970d8a57dd5563dd7a630c981850b (https://github.com/libsdl-org/SDL; 3.5.0, not yet
+in a release), and Dawn's emdawnwebgpu bindings (https://github.com/google/dawn).
+FriBidi 1.0.16 source: https://github.com/fribidi/fribidi/releases/tag/v1.0.16
+PrismatiXEngine source: https://github.com/PrisX/PrismatiXEngine
+Naga and SPIRV-Cross are export-time host tools, not browser runtime modules.

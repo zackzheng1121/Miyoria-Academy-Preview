@@ -1,0 +1,43 @@
+{
+  "executable": "PrismatiXPlayer",
+  "format": "PrismatiXRuntimeIdentity",
+  "libraries": [
+    {
+      "file": "libavcodec.so.62",
+      "sha256": "ef1729b37fd65bb6c26c610335e665d8a97ecc044c515966a2c279fdd8a1dd2a"
+    },
+    {
+      "file": "libavformat.so.62",
+      "sha256": "79a47265c6626780748c580715a882479354f57052fbeee07cd7961a58c687d1"
+    },
+    {
+      "file": "libavutil.so.60",
+      "sha256": "180262d67d76f0222209e40e029c181d25684c33b99e47786744d043538c72d5"
+    },
+    {
+      "file": "libdbus-1.so.3",
+      "sha256": "24289bead0f389121b00dc7fe33f10d3bf30c535e7e14b87c9b579780543aa9a"
+    },
+    {
+      "file": "libdxcompiler.so",
+      "sha256": "2a6705533f7accaa10aaa73ffc01056a7dae8101eaa001498d850e881b86a9e5"
+    },
+    {
+      "file": "libfribidi.so.0",
+      "sha256": "6163f683a10f8ba49313fdd8ae53bbf9d427dead3fe448e5640899253fe1e46d"
+    },
+    {
+      "file": "libswresample.so.6",
+      "sha256": "e30e1dc13f91d0399b4384451e151b02e7ce0264055cddbaf1f7a9b6c2602308"
+    },
+    {
+      "file": "libswscale.so.9",
+      "sha256": "ad23b023da81441bba2ec02147e21b71b5040ab464a163eefe63aab7c7472c54"
+    }
+  ],
+  "player": {
+    "file": "PrismatiXPlayer",
+    "sha256": "0c5fdb38d154c05faf57ba32dfae59aa02797447d190a2e083a64edd08346635"
+  },
+  "schemaRevision": 1
+}

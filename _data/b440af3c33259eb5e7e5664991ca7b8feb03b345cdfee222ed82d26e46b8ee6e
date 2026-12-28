@@ -1,0 +1,80 @@
+{
+  "archives": [
+    {
+      "file": "Content.pdx",
+      "group": "base",
+      "optional": false
+    }
+  ],
+  "contentVersion": "1",
+  "customEffects": [],
+  "encryption": {
+    "archiveKey": "",
+    "enabled": false
+  },
+  "engineVersion": "0.1.0-rc.7",
+  "entry": {
+    "route": "title",
+    "runtimeIr": "Runtime/main.pxir",
+    "sourceMap": "Runtime/main.pxmap"
+  },
+  "extensions": [],
+  "format": "PrismatiXPackageManifest",
+  "gameId": "miyoria-academy",
+  "graphicsTier": "basic",
+  "packageFingerprint": "c5bfe74b1656e7b059cae6aaee0c1d97294112cff6a3269b71a279f186c217e8",
+  "persistence": {
+    "dataId": "miyoria-academy",
+    "keyId": "game-data-v1"
+  },
+  "resolution": {
+    "height": 1080,
+    "width": 1920
+  },
+  "routes": [
+    {
+      "id": "backlog",
+      "scene": "Content/UI/Backlog.pxui",
+      "sceneId": "83bf873e-aea8-5538-8c33-1d8630a98ef6"
+    },
+    {
+      "id": "credits",
+      "scene": "Content/UI/Credits.pxui",
+      "sceneId": "e367c8a6-6f35-5793-9585-19532f188262"
+    },
+    {
+      "id": "hud",
+      "scene": "Content/UI/HUD.pxui",
+      "sceneId": "4132bf36-9aac-5bbf-b728-93654231fb78"
+    },
+    {
+      "id": "load",
+      "scene": "Content/UI/Load.pxui",
+      "sceneId": "78f9761e-7042-5322-8bb9-27f268e7a3b5"
+    },
+    {
+      "id": "save",
+      "scene": "Content/UI/Save.pxui",
+      "sceneId": "15206cfb-c9b5-5c7c-ac85-b28ab9b18a14"
+    },
+    {
+      "id": "settings",
+      "scene": "Content/UI/Settings.pxui",
+      "sceneId": "5301c825-f176-561a-9d0d-3439dda5af6a"
+    },
+    {
+      "id": "splash",
+      "scene": "Content/UI/Splash.pxui",
+      "sceneId": "7af2c784-9217-5919-aa44-f7b711486856"
+    },
+    {
+      "id": "title",
+      "scene": "Content/UI/Title.pxui",
+      "sceneId": "e7b3a266-686d-553b-9651-2990c5297438"
+    }
+  ],
+  "saveMigrations": [],
+  "saveVersion": 1,
+  "schemaRevision": 1,
+  "title": "Miyoria Academy：全員集合"
+}

@@ -1,0 +1,6 @@
+This game runs on the PrismatiX engine, Copyright (c) 2026 Owen Liu, under the MIT licence (LICENSE).
+Each library it ships has its licence, and the notices of code it includes from others, under Notices/<library>/.
+
+Portions of this software are copyright (c) 2026 The FreeType Project (https://freetype.org). All rights reserved.
+
+Video and audio codecs (for example H.264 and AAC) may be covered by patents in some countries; licensing them for a game that uses them is the game author's responsibility.
