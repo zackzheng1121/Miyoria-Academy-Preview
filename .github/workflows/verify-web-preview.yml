@@ -1,0 +1,41 @@
+name: Verify Web Distribution Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required PrismatiX web export files & manifest chunks
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const required = ["index.html", ".nojekyll", "_headers", "player.mjs", "prismatix-player.mjs", "prismatix-player.wasm", "sw.mjs", "web-export.json", "web-player.json", "build-info.json", "Notices/WEB-RUNTIME.txt"];
+          for (const f of required) {
+            if (!fs.existsSync(f)) throw new Error("Missing required file: " + f);
+          }
+          const manifest = JSON.parse(fs.readFileSync("web-export.json", "utf8"));
+          let checked = 0;
+          function walk(o) {
+            if (!o || typeof o !== "object") return;
+            if (Array.isArray(o)) return o.forEach(walk);
+            for (const [k, v] of Object.entries(o)) {
+              if (typeof v === "string" && (v.startsWith("_data/") || v.startsWith("./"))) {
+                const p = v.replace(/^\.\//, "");
+                if (!fs.existsSync(p)) throw new Error("Missing manifest chunk: " + p);
+                checked++;
+              } else if (typeof v === "object") walk(v);
+            }
+          }
+          walk(manifest);
+          const info = JSON.parse(fs.readFileSync("build-info.json", "utf8"));
+          if (!info.gameCommit || info.engineVersion !== manifest.engineVersion) {
+            throw new Error("build-info.json mismatch with web-export.json");
+          }
+          console.log(`PASS: verified ${required.length} core files + ${checked} manifest chunks for gameCommit=${info.gameCommit}`);
+          '
