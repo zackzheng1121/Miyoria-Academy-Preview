@@ -166,8 +166,8 @@ button:active,.button:active{transform:scale(.97)}
   }
   #tools{
     top:max(8px,env(safe-area-inset-top));
-    right:max(10px,env(safe-area-inset-right));
-    padding:5px 8px;
+    right:max(6px,env(safe-area-inset-right));
+    padding:4px 5px;
   }
-  #tools summary{font-size:12px;padding:2px 4px}
+  #tools:not([open]) summary{font-size:11px;padding:2px 2px;letter-spacing:-.02em}
 }

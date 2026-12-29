@@ -2,7 +2,8 @@
 import {WebFiles} from "./files.mjs";
 const base = new URL("./", import.meta.url);
 const exportId = "5b8f47e669894b8a9d2b6dd64b4050eeba7ed9efe0091122a7781ba1e5bd7d8d";
-const shellName = `prismatix-web-shell-${base.pathname}-${exportId}`;
+const shellRev = "531b67f358e7";
+const shellName = `prismatix-web-shell-${base.pathname}-${exportId}-${shellRev}`;
 let manifestPromise;
 async function manifest() {
   return manifestPromise ??= (async () => {
@@ -18,7 +19,7 @@ async function manifest() {
 self.addEventListener("install", event => event.waitUntil((async () => {
   const data = await manifest();
   const cache = await caches.open(shellName);
-  await cache.addAll(data.shell.map(path => new URL(path, base).href));
+  await cache.addAll(data.shell.map(path => new Request(new URL(path, base).href, {cache: "reload"})));
   const cached=await(await cache.match(new URL("web-export.json",base))).json();
   if(cached.exportId!==exportId){await caches.delete(shellName);throw new Error("Export changed during shell installation");}
   await self.skipWaiting();
