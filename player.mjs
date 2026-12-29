@@ -34,6 +34,32 @@ async function purgeStaleShellAndReload() {
   } catch (e) { console.warn("Cache cleanup warning:", e); }
   location.reload();
 }
+function sendGameKey(type, key, code, keyCode) {
+  const canvas = $("canvas");
+  if (!canvas || !running) return;
+  canvas.focus?.({preventScroll: true});
+  const init = {key, code, keyCode, which: keyCode, bubbles: true, cancelable: true};
+  const ev = new KeyboardEvent(type, init);
+  canvas.dispatchEvent(ev);
+  window.dispatchEvent(new KeyboardEvent(type, init));
+}
+function tapGameKey(key, code, keyCode) {
+  sendGameKey("keydown", key, code, keyCode);
+  setTimeout(() => sendGameKey("keyup", key, code, keyCode), 45);
+}
+async function enterLandscapeFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.querySelector("main")?.requestFullscreen?.();
+    } else {
+      await document.exitFullscreen?.();
+      return;
+    }
+  } catch (e) { console.warn("Fullscreen note:", e); }
+  try {
+    await screen.orientation?.lock?.("landscape");
+  } catch {}
+}
 function abort(reason) {
   const problem = new Error(T("aborted", {reason}));
   const service = module?.prismatix;
@@ -146,6 +172,7 @@ async function boot() {
         const problem = new Error(T("ended"));
         service.flushRequested?.reject(problem); service.flushActive?.reject(problem);
         service.flushRequested = null; service.flushActive = null;
+        document.body.classList.remove("game-running");
         $("start").textContent = T("restart");
         $("start").onclick = () => code ? purgeStaleShellAndReload() : location.reload();
         if (code) {
@@ -197,7 +224,7 @@ async function boot() {
   $("start").onclick = () => {
     if (running) return;
     video.unlock().catch(error);
-    $("welcome").hidden = true; $("canvas").focus(); running = true;
+    $("welcome").hidden = true; document.body.classList.add("game-running"); $("canvas").focus(); running = true;
     try { module.callMain([]); }
     catch (problem) { if (problem !== "unwind") error(problem); }
   };
@@ -273,3 +300,49 @@ $("fullscreen").onclick = async () => {
 };
 $("canvas").addEventListener("contextmenu", event => event.preventDefault());
 boot().catch(error);
+
+/* MIYORIA_MOBILE_CONTROLS */
+(() => {
+  const bindTap = (id, key, code, keyCode) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("click", ev => {
+      ev.preventDefault();
+      tapGameKey(key, code, keyCode);
+    });
+  };
+  bindTap("m-next", " ", "Space", 32);
+  bindTap("m-log", "b", "KeyB", 66);
+  bindTap("m-qsave", "F5", "F5", 116);
+  bindTap("m-qload", "F9", "F9", 120);
+  bindTap("m-menu", "Escape", "Escape", 27);
+  bindTap("ls-menu", "Escape", "Escape", 27);
+  bindTap("ls-log", "b", "KeyB", 66);
+
+  const skipBtn = $("m-skip");
+  if (skipBtn) {
+    let skipping = false;
+    const startSkip = ev => {
+      ev.preventDefault();
+      if (skipping) return;
+      skipping = true;
+      skipBtn.classList.add("active");
+      sendGameKey("keydown", "Control", "ControlLeft", 17);
+    };
+    const endSkip = () => {
+      if (!skipping) return;
+      skipping = false;
+      skipBtn.classList.remove("active");
+      sendGameKey("keyup", "Control", "ControlLeft", 17);
+    };
+    skipBtn.addEventListener("pointerdown", startSkip);
+    skipBtn.addEventListener("pointerup", endSkip);
+    skipBtn.addEventListener("pointercancel", endSkip);
+    skipBtn.addEventListener("pointerleave", endSkip);
+  }
+
+  for (const id of ["m-landscape", "m-landscape-top"]) {
+    const el = $(id);
+    if (el) el.addEventListener("click", ev => { ev.preventDefault(); enterLandscapeFullscreen(); });
+  }
+})();

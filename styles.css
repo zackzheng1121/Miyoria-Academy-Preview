@@ -6,3 +6,167 @@
 #welcome[hidden]{display:none}.eyebrow{color:#aaa8c9;letter-spacing:.16em;font-size:12px}h1{max-width:960px;font-size:clamp(24px,4vw,44px);font-weight:500;line-height:1.3}p{color:#babac7;line-height:1.6}
 .buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}button,.button{border:1px solid #53526a;background:#252533;color:#f3f2ff;padding:12px 20px;border-radius:8px;cursor:pointer;font:inherit}button:hover,.button:hover{background:#36354a}button:disabled{opacity:.45;cursor:wait}#start{background:#6459a2;border-color:#867abd}
 #tools{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));background:#171720ed;border-radius:8px;padding:10px;font-size:13px;max-width:320px}#tools[open]{display:grid;gap:10px}summary{cursor:pointer;color:#d2cedf}#tools button,.button{display:block;margin-top:10px}#tools p{font-size:12px;margin:10px 0 0}input[type=file]{display:none}#status{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:90%;padding:8px 16px;border-radius:8px;background:#171720e8;text-align:center;font-size:13px;pointer-events:none}#status:empty{display:none}#resume{position:absolute;inset:auto;z-index:3;background:#6459a2;padding:24px 40px}progress{width:min(560px,90vw);margin-top:20px;accent-color:#a393e1}
+
+/* MIYORIA_MOBILE_CSS */
+:root{background:#081226;color:#f8fafc}
+html,body{height:100%;overflow:hidden;background:#081226;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button,.button{touch-action:manipulation;min-height:44px;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+button:active,.button:active{transform:scale(.97)}
+#welcome{background:radial-gradient(ellipse at 50% 25%,#16325e 0%,#0b1833 52%,#060d1c 100%);padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom))}
+#welcome h1{color:#f8fafc;letter-spacing:.04em;text-shadow:0 3px 18px rgba(56,189,248,.35)}
+#start{background:linear-gradient(135deg,#38bdf8,#0ea5e9);border-color:#bae6fd;color:#061224;font-weight:700;padding:14px 30px;border-radius:12px;box-shadow:0 8px 24px rgba(14,165,233,.35)}
+#start:hover{background:linear-gradient(135deg,#7dd3fc,#38bdf8)}
+#download{background:#132240d9;border-color:#38bdf866;color:#e2e8f0;border-radius:12px}
+#tools{z-index:20;background:#0d1a33f0;border:1px solid #38bdf844;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#tools summary{font-weight:600;color:#e2e8f0;padding:4px 6px}
+#mobile-top,#mobile-deck,#landscape-quick{display:none}
+#status{z-index:30;border:1px solid #38bdf844;background:#0b1730f2}
+
+/* Portrait phone layout: crisp 16:9 canvas + comfortable Miyoria thumb deck below */
+@media (max-width: 900px) and (orientation: portrait) {
+  body.game-running main{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:max(56px,calc(env(safe-area-inset-top) + 48px));
+    padding-bottom:max(14px,env(safe-area-inset-bottom));
+    gap:12px;
+    background:radial-gradient(ellipse at 50% 20%,#11264b 0%,#081226 70%);
+  }
+  body.game-running #canvas{
+    width:100vw;
+    max-width:100vw;
+    max-height:42dvh;
+    height:auto;
+    aspect-ratio:16 / 9;
+    box-shadow:0 10px 30px rgba(0,0,0,.55);
+    border-top:1px solid #38bdf838;
+    border-bottom:1px solid #38bdf838;
+  }
+  body.game-running #mobile-top{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    position:fixed;
+    left:max(12px,env(safe-area-inset-left));
+    top:max(10px,env(safe-area-inset-top));
+    z-index:15;
+  }
+  .m-brand{
+    font-size:13px;
+    font-weight:700;
+    color:#7dd3fc;
+    letter-spacing:.04em;
+    padding:6px 10px;
+    border-radius:8px;
+    background:#0d1a33d9;
+    border:1px solid #38bdf838;
+  }
+  #m-landscape-top{
+    min-height:34px;
+    padding:6px 12px;
+    font-size:12px;
+    font-weight:600;
+    border-radius:8px;
+    background:#13294ee6;
+    border:1px solid #fbbf2480;
+    color:#fef08a;
+  }
+  body.game-running #mobile-deck{
+    display:flex;
+    flex-direction:column;
+    width:min(520px,calc(100vw - 24px));
+    gap:10px;
+    margin-top:auto;
+    padding:12px;
+    border-radius:16px;
+    background:linear-gradient(180deg,#122444e8,#0a152cf2);
+    border:1px solid #38bdf84d;
+    box-shadow:0 12px 32px rgba(2,6,18,.6);
+  }
+  #m-next.m-primary{
+    width:100%;
+    min-height:54px;
+    font-size:17px;
+    font-weight:700;
+    letter-spacing:.05em;
+    border-radius:12px;
+    background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+    border:1.5px solid #bae6fd;
+    color:#061224;
+    box-shadow:0 6px 20px rgba(14,165,233,.32);
+  }
+  .m-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+  .m-grid button{
+    min-height:46px;
+    padding:8px 6px;
+    font-size:13px;
+    font-weight:600;
+    border-radius:10px;
+    background:#172d54e0;
+    border:1px solid #38bdf844;
+    color:#f1f5f9;
+  }
+  .m-grid button.active{
+    background:#fbbf24;
+    border-color:#fef08a;
+    color:#0b152a;
+  }
+  .m-tip{
+    margin:2px 0 0;
+    text-align:center;
+    font-size:12px;
+    color:#94a3b8;
+  }
+  #tools{
+    top:max(8px,env(safe-area-inset-top));
+    right:max(10px,env(safe-area-inset-right));
+    padding:6px 8px;
+    max-width:min(280px,calc(100vw - 24px));
+  }
+  #welcome .buttons{flex-direction:column;width:min(320px,100%)}
+  #welcome .buttons button{width:100%}
+}
+
+/* Landscape phone layout: edge-to-edge full-screen canvas + tiny corner quick pills */
+@media (max-height: 560px) and (orientation: landscape) {
+  body.game-running main{
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background:#050b16;
+  }
+  body.game-running #canvas{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:100%;
+  }
+  body.game-running #landscape-quick{
+    display:flex;
+    gap:6px;
+    position:fixed;
+    left:max(10px,env(safe-area-inset-left));
+    top:max(8px,env(safe-area-inset-top));
+    z-index:15;
+  }
+  #landscape-quick button{
+    min-height:34px;
+    padding:5px 12px;
+    font-size:12px;
+    font-weight:600;
+    border-radius:8px;
+    background:#0d1a33cc;
+    border:1px solid #38bdf855;
+    color:#e2e8f0;
+  }
+  #tools{
+    top:max(8px,env(safe-area-inset-top));
+    right:max(10px,env(safe-area-inset-right));
+    padding:5px 8px;
+  }
+  #tools summary{font-size:12px;padding:2px 4px}
+}

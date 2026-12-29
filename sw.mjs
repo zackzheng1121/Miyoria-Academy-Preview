@@ -1,7 +1,7 @@
 /* MIYORIA_SW_PATCHED */
 import {WebFiles} from "./files.mjs";
 const base = new URL("./", import.meta.url);
-const exportId = "13c7f5dc8feb4ade6fcf6dd2ac7c1137a19df27ac8eff711ef60673d1e16d5c7";
+const exportId = "5b8f47e669894b8a9d2b6dd64b4050eeba7ed9efe0091122a7781ba1e5bd7d8d";
 const shellName = `prismatix-web-shell-${base.pathname}-${exportId}`;
 let manifestPromise;
 async function manifest() {

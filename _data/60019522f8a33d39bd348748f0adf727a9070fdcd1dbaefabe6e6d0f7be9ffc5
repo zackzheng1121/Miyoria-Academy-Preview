@@ -22,7 +22,7 @@
   "format": "PrismatiXPackageManifest",
   "gameId": "miyoria-academy",
   "graphicsTier": "basic",
-  "packageFingerprint": "e638603071f3c087825bb6c298b0de5ec47d591b2e418d1195e05c62fcffe70e",
+  "packageFingerprint": "7d7226209f57ad46c67b9cb1c47ca78a108a0749730891725cbea5a86aced241",
   "persistence": {
     "dataId": "miyoria-academy",
     "keyId": "game-data-v1"
