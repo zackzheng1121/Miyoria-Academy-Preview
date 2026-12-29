@@ -5,9 +5,9 @@
   "webPlayerVersion": "0.1.0-rc.7",
   "gameRepository": "zackzheng1121/Miyoria-Academy",
   "gameBranch": "feat/swart-full-production",
-  "gameCommit": "a267f00a0b28ceebab8547c5fdfa3ecd4d255900",
-  "builtAtUtc": "2026-12-29T03:16:54Z",
-  "webPatch": "mobile-portrait-deck + landscape-quick-controls + enlarged-hud + auto-skipWaiting + exit-code-1-recovery + favicon",
+  "gameCommit": "d5cd305c5fe4c410c23d00bc6f76cd9c877233f0",
+  "builtAtUtc": "2026-12-29T03:22:38Z",
+  "webPatch": "mobile-portrait-deck-centered + landscape-pillarbox-quick-controls + enlarged-hud + auto-skipWaiting + exit-code-1-recovery + favicon",
   "contentSummary": {
     "chapters": 5,
     "endings": 3,
