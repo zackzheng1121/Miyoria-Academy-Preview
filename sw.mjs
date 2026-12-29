@@ -1,6 +1,6 @@
 import {WebFiles} from "./files.mjs";
 const base = new URL("./", import.meta.url);
-const exportId = "fbd138c1b4acec706373bdd3f52215f7bd0ada4a3ff45ca70c6db90049725a71";
+const exportId = "13c7f5dc8feb4ade6fcf6dd2ac7c1137a19df27ac8eff711ef60673d1e16d5c7";
 const shellName = `prismatix-web-shell-${base.pathname}-${exportId}`;
 let manifestPromise;
 async function manifest() {

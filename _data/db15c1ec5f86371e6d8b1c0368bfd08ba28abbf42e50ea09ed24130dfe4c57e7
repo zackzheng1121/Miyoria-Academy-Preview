@@ -1,0 +1,95 @@
+{
+  "archives": [
+    {
+      "file": "Content.pdx",
+      "group": "base",
+      "optional": false
+    }
+  ],
+  "contentVersion": "1",
+  "customEffects": [],
+  "encryption": {
+    "archiveKey": "",
+    "enabled": false
+  },
+  "engineVersion": "0.1.0-rc.7",
+  "entry": {
+    "route": "title",
+    "runtimeIr": "Runtime/main.pxir",
+    "sourceMap": "Runtime/main.pxmap"
+  },
+  "extensions": [],
+  "format": "PrismatiXPackageManifest",
+  "gameId": "miyoria-academy",
+  "graphicsTier": "basic",
+  "packageFingerprint": "e638603071f3c087825bb6c298b0de5ec47d591b2e418d1195e05c62fcffe70e",
+  "persistence": {
+    "dataId": "miyoria-academy",
+    "keyId": "game-data-v1"
+  },
+  "resolution": {
+    "height": 1080,
+    "width": 1920
+  },
+  "routes": [
+    {
+      "id": "backlog",
+      "scene": "Content/UI/Backlog.pxui",
+      "sceneId": "df1c2a08-d928-5e0d-98b2-d570aeff5b5b"
+    },
+    {
+      "id": "credits",
+      "scene": "Content/UI/Credits.pxui",
+      "sceneId": "e367c8a6-6f35-5793-9585-19532f188262"
+    },
+    {
+      "id": "gallery",
+      "scene": "Content/UI/Gallery.pxui",
+      "sceneId": "4a0e3db4-8f6e-55cc-8fc8-347bff95bd96"
+    },
+    {
+      "id": "hud",
+      "scene": "Content/UI/HUD.pxui",
+      "sceneId": "296f9b0f-f2ff-51eb-9642-453c517b5975"
+    },
+    {
+      "id": "load",
+      "scene": "Content/UI/Load.pxui",
+      "sceneId": "c55b0a32-4510-59d9-bc72-47465d45893d"
+    },
+    {
+      "id": "music",
+      "scene": "Content/UI/Music.pxui",
+      "sceneId": "9d2b0a1a-1d19-55fc-81af-54c6e100b03c"
+    },
+    {
+      "id": "pause",
+      "scene": "Content/UI/Pause.pxui",
+      "sceneId": "ad80efa9-23eb-5d0f-94c7-f5a8c18baf8f"
+    },
+    {
+      "id": "save",
+      "scene": "Content/UI/Save.pxui",
+      "sceneId": "47e1509e-006b-5ffa-80a8-ffb2795683db"
+    },
+    {
+      "id": "settings",
+      "scene": "Content/UI/Settings.pxui",
+      "sceneId": "a291eb21-8066-57d6-a8a7-f535cf4cc18b"
+    },
+    {
+      "id": "splash",
+      "scene": "Content/UI/Splash.pxui",
+      "sceneId": "5a561fac-4640-555a-acf7-1e019065a810"
+    },
+    {
+      "id": "title",
+      "scene": "Content/UI/Title.pxui",
+      "sceneId": "e7b3a266-686d-553b-9651-2990c5297438"
+    }
+  ],
+  "saveMigrations": [],
+  "saveVersion": 1,
+  "schemaRevision": 1,
+  "title": "Miyoria Academy：全員集合"
+}
