@@ -1,3 +1,4 @@
+/* MIYORIA_SW_PATCHED */
 import {WebFiles} from "./files.mjs";
 const base = new URL("./", import.meta.url);
 const exportId = "13c7f5dc8feb4ade6fcf6dd2ac7c1137a19df27ac8eff711ef60673d1e16d5c7";
@@ -20,8 +21,13 @@ self.addEventListener("install", event => event.waitUntil((async () => {
   await cache.addAll(data.shell.map(path => new URL(path, base).href));
   const cached=await(await cache.match(new URL("web-export.json",base))).json();
   if(cached.exportId!==exportId){await caches.delete(shellName);throw new Error("Export changed during shell installation");}
+  await self.skipWaiting();
 })()));
-self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
+self.addEventListener("activate", event => event.waitUntil((async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(k => k.startsWith("prismatix-web-shell-") && k !== shellName).map(k => caches.delete(k)));
+  await self.clients.claim();
+})()));
 // A running game retains its shell/version until the player elects to reload.
 self.addEventListener("message", event => {
   if (event.data === "activate-update") event.waitUntil(self.skipWaiting());
@@ -39,6 +45,12 @@ async function respond(request) {
   if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return fetch(request);
   const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
   if (path.startsWith("_data/")) return fetch(request);
+  if (path === "web-export.json") {
+    try {
+      const fresh = await fetch(new Request(request, {cache: "no-store"}));
+      if (fresh.ok) return fresh;
+    } catch {}
+  }
   const data = await currentManifest();
   const shell = await (await caches.open(shellName)).match(new URL(path || "./", base));
   if (shell) return shell;

@@ -1,3 +1,4 @@
+/* MIYORIA_PLAYER_PATCHED */
 import createPlayer from "./prismatix-player.mjs";
 import {WebFiles} from "./files.mjs";
 import {WebVideo} from "./video.mjs";
@@ -13,7 +14,26 @@ const fallbackText = {manifestFailed: "The game's information could not be loade
   incompatible: "This page cannot read this web build's format"};
 const T = (key, values = {}) => (manifest?.text?.[key] ?? fallbackText[key] ?? key)
   .replace(/\{(\w+)\}/gu, (whole, name) => name in values ? String(values[name]) : whole);
-const error = value => { console.error(value); $("status").textContent = value.message ?? String(value); };
+let lastDiagnostic = "";
+const error = value => {
+  console.error(value);
+  const msg = value?.message ?? String(value);
+  lastDiagnostic = msg;
+  $("status").textContent = msg;
+};
+async function purgeStaleShellAndReload() {
+  try {
+    if ("caches" in globalThis) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k.startsWith("prismatix-web-shell-")).map(k => caches.delete(k)));
+    }
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+  } catch (e) { console.warn("Cache cleanup warning:", e); }
+  location.reload();
+}
 function abort(reason) {
   const problem = new Error(T("aborted", {reason}));
   const service = module?.prismatix;
@@ -51,7 +71,7 @@ function saveFiles(path = "/persist") {
   });
 }
 async function boot() {
-  const response = await fetch(new URL("web-export.json", base));
+  const response = await fetch(new URL("web-export.json", base), {cache: "no-store"});
   if (!response.ok) throw new Error(T("manifestFailed", {status: response.status}));
   const read = await response.json();
   if (read.format !== "PrismatiXWebExport" || read.schemaRevision !== 1)
@@ -87,8 +107,26 @@ async function boot() {
         } catch(problem){error(problem);}
       };
     };
-    offerUpdate();
-    registration.addEventListener("updatefound", () => registration.installing?.addEventListener("statechange", offerUpdate));
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadingForSw = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && !running && !reloadingForSw && !sessionStorage.getItem("px_sw_reloaded")) {
+        reloadingForSw = true;
+        sessionStorage.setItem("px_sw_reloaded", "1");
+        location.reload();
+      }
+    });
+    const autoOrOfferUpdate = () => {
+      if (!registration.waiting || !navigator.serviceWorker.controller) return;
+      if (!running) {
+        registration.waiting.postMessage("activate-update");
+        return;
+      }
+      offerUpdate();
+    };
+    autoOrOfferUpdate();
+    registration.addEventListener("updatefound", () => registration.installing?.addEventListener("statechange", autoOrOfferUpdate));
+    registration.update().catch(() => {});
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller)
       await new Promise(resolve => navigator.serviceWorker.addEventListener("controllerchange", resolve, {once: true}));
@@ -100,7 +138,7 @@ async function boot() {
   }
   module = await createPlayer({canvas: $("canvas"), noInitialRun: true,
     locateFile: path => new URL(path, base).href,
-    print: text => console.log(text), printErr: text => console.error(text),
+    print: text => console.log(text), printErr: text => { console.error(text); if (text) lastDiagnostic = String(text); },
     onAbort: abort,
     prismatix: {files, video, effects: new WebEffects(manifest, files, base), accessibility, error,
       stopped: code => { running = false; $("welcome").hidden = false;
@@ -108,8 +146,19 @@ async function boot() {
         const problem = new Error(T("ended"));
         service.flushRequested?.reject(problem); service.flushActive?.reject(problem);
         service.flushRequested = null; service.flushActive = null;
-        $("start").textContent = T("restart"); $("start").onclick = () => location.reload();
-        if (code) error(new Error(T("endedCode", {code}))); }}});
+        $("start").textContent = T("restart");
+        $("start").onclick = () => code ? purgeStaleShellAndReload() : location.reload();
+        if (code) {
+          const detail = lastDiagnostic ? ` (${lastDiagnostic})` : "";
+          const recoveryKey = "px_auto_recovered_" + (manifest?.exportId || "v1");
+          if (!sessionStorage.getItem(recoveryKey)) {
+            sessionStorage.setItem(recoveryKey, "1");
+            $("status").textContent = "偵測到舊版快取或載入異常，正在自動清除快取並重新載入…";
+            purgeStaleShellAndReload();
+            return;
+          }
+          error(new Error(T("endedCode", {code}) + detail));
+        } }}});
   module.FS.mkdirTree("/game"); module.FS.mkdirTree("/persist");
   module.FS.mount(module.FS.filesystems.IDBFS, {}, "/persist");
   await sync(true);
@@ -141,6 +190,7 @@ async function boot() {
     });
   }
   pendingDatabase.close();
+  sessionStorage.removeItem("px_sw_reloaded");
   $("start").disabled = false;
   $("loading").hidden = true; $("start-hint").hidden = false;
   $("export-saves").disabled = $("import-saves").disabled = false;

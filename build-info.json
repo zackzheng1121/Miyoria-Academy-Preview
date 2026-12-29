@@ -5,8 +5,9 @@
   "webPlayerVersion": "0.1.0-rc.7",
   "gameRepository": "zackzheng1121/Miyoria-Academy",
   "gameBranch": "feat/swart-full-production",
-  "gameCommit": "58ca4df8f088007e48e20b1b69542399961ce0a2",
-  "builtAtUtc": "2026-12-29T00:37:43Z",
+  "gameCommit": "4b73bb8a1bc0f3b93ecee6739303356d9191e8c5",
+  "builtAtUtc": "2026-12-29T01:35:29Z",
+  "webPatch": "auto-skipWaiting + stale-shell-purge + no-store-manifest + exit-code-1-auto-recovery + favicon",
   "contentSummary": {
     "chapters": 5,
     "endings": 3,
